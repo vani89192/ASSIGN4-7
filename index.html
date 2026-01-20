@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Add Todo</h2>
+  <form id="todoForm">
+    <input type="text" id="title" placeholder="Enter todo" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('todoForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+
+      const response = await fetch('http://localhost:3000/todos/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title })
+      });
+
+      const data = await response.json();
+      alert('Todo added: ' + JSON.stringify(data));
+      form.reset();
+    });
+  </script>
+</body>
+</html>
